@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>2027 bingo</title>
+    <meta
+      name="description"
+      content="Make and print fair 5x5 bingo boards of things that might happen in 2027."
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 5 5'><path fill='%23f7c3d0' d='M0 0h5v5H0z'/><path fill='%231d2a86' d='M0 0h1v1h1v1h1V1h1V0h1v1H4v1H3v1h1v1h1v1H4V4H3V3H2v1H1v1H0V4h1V3h1V2H1V1H0z'/></svg>"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <header>
+      <h1>2027 bingo</h1>
+      <p id="summary">Making boards…</p>
+      <form id="controls">
+        <label class="count">
+          Boards
+          <input id="count" type="number" min="1" max="40" value="1" inputmode="numeric" />
+        </label>
+        <button type="submit">New boards</button>
+        <button type="button" id="print">Print</button>
+        <label class="odds">
+          <input id="odds" type="checkbox" />
+          Show odds
+        </label>
+      </form>
+    </header>
+    <main id="boards"></main>
+    <footer>
+      <p>
+        The darker the square, the more ways it can make a bingo, so the
+        likelier its event. The middle is the likeliest on the board. Odds are
+        rough estimates, and the chance of a bingo treats events as unrelated.
+      </p>
+      <p>
+        This page's address remembers your boards, so keep the link to open
+        them again. They change if the list of events is updated, so print a
+        copy before you start playing.
+      </p>
+    </footer>
+  </body>
+</html>

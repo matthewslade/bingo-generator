@@ -1,0 +1,288 @@
+@font-face {
+  font-family: "Alfa Slab One";
+  src: url("fonts/alfa-slab-one.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: "Archivo Narrow";
+  src: url("fonts/archivo-narrow.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+/* Bingo hall tickets: one ink on coloured newsprint. */
+:root {
+  --ink: #1d2a86;
+  --pink: #f7c3d0;
+  --yellow: #f8e08a;
+  --green: #b9e3c0;
+  --blue: #b5dbf2;
+  --orange: #fbcb9c;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: clamp(0.75rem, 3vw, 2.5rem);
+  background: var(--ink);
+  color: #fff;
+  font: 1.0625rem/1.45 "Archivo Narrow", "Arial Narrow", Arial, sans-serif;
+}
+
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* Header */
+
+header,
+footer {
+  max-width: 42rem;
+}
+
+h1 {
+  margin: 0;
+  font: 400 clamp(2.5rem, 9vw, 4.5rem) / 1 "Alfa Slab One", Rockwell, serif;
+  color: var(--pink);
+}
+
+#summary {
+  margin: 0.75rem 0 1.25rem;
+  font-size: 1.1875rem;
+}
+
+#controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+#controls label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+#controls .odds {
+  min-height: 2.75rem;
+  cursor: pointer;
+}
+
+#controls input[type="number"] {
+  width: 4.5rem;
+  height: 2.75rem;
+  padding: 0 0.5rem;
+  border: 0;
+  border-radius: 2px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 700;
+}
+
+#controls input[type="checkbox"] {
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: 0;
+  accent-color: var(--pink);
+}
+
+button {
+  height: 2.75rem;
+  padding: 0 1.125rem;
+  border: 2px solid var(--pink);
+  border-radius: 2px;
+  background: var(--pink);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+button[type="button"] {
+  background: transparent;
+  color: var(--pink);
+}
+
+button:hover {
+  background: #fff;
+  border-color: #fff;
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 3px solid var(--yellow);
+  outline-offset: 2px;
+}
+
+/* Tickets */
+
+main {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 33rem), 1fr));
+  gap: clamp(1rem, 2.5vw, 2rem);
+  margin: 2rem 0;
+}
+
+main.single {
+  grid-template-columns: minmax(0, 46rem);
+}
+
+.ticket {
+  container-type: inline-size;
+  align-self: start;
+  padding: clamp(0.375rem, 1.5vw, 1rem);
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.pink { --paper: var(--pink); }
+.yellow { --paper: var(--yellow); }
+.green { --paper: var(--green); }
+.blue { --paper: var(--blue); }
+.orange { --paper: var(--orange); }
+
+table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+}
+
+th {
+  padding: 0 0 1cqi;
+  font: 400 9cqi/1 "Alfa Slab One", Rockwell, serif;
+}
+
+td {
+  position: relative;
+  height: 19.6cqi;
+  padding: 1cqi 0.6cqi;
+  border: 2px solid var(--ink);
+  text-align: center;
+  vertical-align: middle;
+  font-weight: 600;
+  line-height: 1.14;
+  text-wrap: balance;
+}
+
+/* On phones, text is as large as the longest word in a narrow square allows. */
+td.short { font-size: 3.05cqi; }
+td.medium { font-size: max(2.75cqi, min(0.75rem, 3.05cqi)); }
+td.long { font-size: max(2.45cqi, min(0.75rem, 3.05cqi)); }
+
+/* Ink gets heavier as more lines run through a square. */
+td.lines-3 {
+  background: color-mix(in srgb, var(--ink) 20%, var(--paper));
+}
+
+td.lines-4 {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.chance {
+  display: none;
+}
+
+.show-odds .chance {
+  display: block;
+  margin-top: 0.2em;
+  font-weight: 400;
+}
+
+.stub {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: end;
+  gap: 0.5rem 1.5rem;
+  padding-top: 0.75rem;
+}
+
+.stub p {
+  margin: 0;
+}
+
+.name {
+  display: flex;
+  flex: 1 1 12rem;
+  align-items: end;
+  gap: 0.5rem;
+}
+
+.name input {
+  flex: 1;
+  min-width: 0;
+  height: 2rem;
+  padding: 0 0.25rem;
+  border: 0;
+  border-bottom: 2px solid var(--ink);
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 700;
+}
+
+.name input:focus-visible {
+  outline-color: var(--ink);
+}
+
+footer p {
+  margin: 0 0 0.75rem;
+}
+
+/* Print: one board per page, on white, for A4 or Letter. */
+@page {
+  size: portrait;
+  margin: 12mm;
+}
+
+@media print {
+  body {
+    padding: 0;
+    background: none;
+  }
+
+  header,
+  footer {
+    display: none;
+  }
+
+  main,
+  main.single {
+    display: block;
+    margin: 0;
+  }
+
+  .ticket {
+    --paper: #fff;
+    width: 100%;
+    max-width: 186mm;
+    margin: 0 auto;
+    padding: 0;
+    break-inside: avoid;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  .ticket:not(:last-child) {
+    break-after: page;
+  }
+
+  td {
+    height: 40mm;
+  }
+
+  .stub {
+    padding-top: 6mm;
+  }
+}
