@@ -8,7 +8,7 @@ Makes fair, printable 5x5 bingo boards from a list of things that might happen i
 2. Seat them by likelihood. The middle square is in 4 bingo lines, the other diagonal squares are in 3 and the rest are in 2, so the likeliest event goes in the middle, the next 8 on the diagonals and the remaining 16 elsewhere. Order within each group is random.
 3. Work out the exact chance that the board gets at least one bingo. Keep it only if that is within 1 percentage point of the typical board, and the number of squares expected to come true is within 0.75 of typical. Otherwise draw again.
 
-Without step 3, boards range from about a 3% to a 70% chance of a bingo.
+Without step 3, boards from the current list range from about a 7% to an 82% chance of a bingo. The typical board, which every board has to match, is at about 42%.
 
 The chance treats events as independent. Some are linked (Bitcoin can't easily finish above $100k and below $10k), so read it as a way to compare boards more than as a forecast.
 
